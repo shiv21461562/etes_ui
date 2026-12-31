@@ -20,8 +20,9 @@ const supporters = [
 
 export default function SupportedBy() {
   return (
-    <section className="relative overflow-hidden bg-white dark:bg-gray-900 py-28 transition-colors duration-300">
+    <section className="relative overflow-hidden bg-[#1C364B] py-28 transition-colors duration-300">
       <div className="relative max-w-7xl mx-auto px-6">
+
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 80 }}
@@ -34,7 +35,7 @@ export default function SupportedBy() {
             Our Associations
           </span>
 
-          <h2 className="mt-6 text-5xl font-bold text-gray-900 dark:text-white transition-colors duration-300">
+          <h2 className="mt-6 text-5xl font-bold text-white">
             Supported By
           </h2>
 
@@ -44,7 +45,7 @@ export default function SupportedBy() {
             <div className="w-16 h-[2px] bg-[#F3C548]" />
           </div>
 
-          <p className="mt-6 text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-8 transition-colors duration-300">
+          <p className="mt-6 text-white/60 max-w-3xl mx-auto leading-8">
             ETES proudly collaborates with renowned industry
             associations, media partners and organizations
             driving innovation in the electrical, energy,
@@ -95,6 +96,7 @@ export default function SupportedBy() {
             </motion.div>
           ))}
         </motion.div>
+
       </div>
     </section>
   );

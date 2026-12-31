@@ -12,7 +12,7 @@ import SponsorsSection from "../components/home/SponsorsSection";
 import ThinkInkLink from "../components/home/ThinkInkLink";
 import ThemeSection from "../components/home/ThemeSection";
 import EventVenue from "../components/home/EventVenue";
-import Countdown from "../components/home/Countdown";
+
 import Testimonials from "../components/home/Testimonials";
 import Faq from "../components/home/Faq";
 export default function Home() {
@@ -21,23 +21,22 @@ export default function Home() {
       <Hero />
 
       <About />
-      <Countdown />
+
       <EventVenue />
       <WhyAttend />
 
-     
-       <Services />
+      <Services />
       <ThinkInkLink />
       <ThemeSection />
 
       <EventStats />
-       <Testimonials />
+      <Testimonials />
       <Faq />
-     
+
       <MediaPartners />
       <SponsorsSection />
 
-      <Gallery />
+      {/* <Gallery /> */}
       <Partners />
       <SupportedBy />
       <ExhibitionPage />

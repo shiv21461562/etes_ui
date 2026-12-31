@@ -1,196 +1,223 @@
-import { motion } from "framer-motion";
-import { Zap, Users, Mic2, Building2, Globe2, TrendingUp } from "lucide-react";
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Zap,
+  Users,
+  Mic2,
+  Building2,
+  Globe2,
+  TrendingUp,
+  ArrowUpRight,
+  ChevronRight,
+  Layers3,
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const features = [
   {
     icon: Zap,
     title: "Latest Technology",
+    subtitle: "Discover what's next",
     desc: "Experience live demonstrations of next-generation electrical and energy innovations.",
+    highlight: "Innovation in Action",
   },
   {
     icon: Users,
     title: "B2B Networking",
+    subtitle: "Connect with the right people",
     desc: "Meet manufacturers, EPC companies, consultants and key decision makers.",
+    highlight: "Build Valuable Connections",
   },
   {
     icon: Mic2,
     title: "Expert Sessions",
+    subtitle: "Learn from industry leaders",
     desc: "Learn from keynote speakers, technical workshops and industry leaders.",
+    highlight: "Knowledge That Moves Industry",
   },
   {
     icon: Building2,
     title: "20+ Brands",
+    subtitle: "Explore leading companies",
     desc: "Explore products and solutions from India's leading electrical companies.",
+    highlight: "Explore Industry Solutions",
   },
   {
     icon: Globe2,
     title: "Global Participation",
+    subtitle: "A wider industry perspective",
     desc: "Connect with exhibitors and delegates from multiple countries.",
+    highlight: "One Platform. Global Reach.",
   },
   {
     icon: TrendingUp,
     title: "Business Growth",
+    subtitle: "Turn opportunities into growth",
     desc: "Generate leads, partnerships and long-term business opportunities.",
+    highlight: "Create New Opportunities",
   },
 ];
 
-// Smooth, decelerating ease — feels gentle rather than snappy
 const smoothEase = [0.16, 1, 0.3, 1];
 
-const container = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.18,
-      delayChildren: 0.1,
-    },
-  },
-};
-
-const item = {
-  hidden: {
-    opacity: 0,
-    y: 60,
-    scale: 0.97,
-  },
-  show: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      duration: 0.9,
-      ease: smoothEase,
-    },
-  },
-};
-
 export default function WhyAttend() {
-  const [activeCard, setActiveCard] = useState(null);
+  const [activeIndex, setActiveIndex] = useState(0);
   const navigate = useNavigate();
+
+  // Automatic content change every 2 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % features.length);
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const activeFeature = features[activeIndex];
+  const ActiveIcon = activeFeature.icon;
+
   return (
-    <section className="relative overflow-hidden bg-[#050914] py-24">
-      {/* Background Glow */}
-      <div className="absolute -left-20 top-20 h-72 w-72 rounded-full bg-yellow-500/10 blur-[120px]" />
-      <div className="absolute right-0 bottom-0 h-72 w-72 rounded-full bg-yellow-500/10 blur-[120px]" />
+    <section className="relative overflow-hidden bg-[#081321] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6">
-        {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 55 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, ease: smoothEase }}
-          viewport={{ once: true, margin: "-120px" }}
-          className="text-center max-w-3xl mx-auto"
-        >
-          <span className="inline-flex rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-5 py-2 text-xs font-semibold uppercase tracking-[4px] text-[#D4AF37]">
-            Why Attend ETES
-          </span>
+      <div className="mx-auto max-w-7xl">
 
-          <h2 className="mt-6 text-4xl md:text-5xl font-bold text-white leading-tight">
-            Experience The Future Of
-            <span className="block text-[#D4AF37]">
-              Electrical & Energy Innovation
-            </span>
-          </h2>
+        <div className="grid overflow-hidden rounded-[28px] border border-white/[0.07] bg-[#07111D] p-3 shadow-2xl lg:grid-cols-[0.85fr_1.5fr] lg:gap-4 lg:p-4">
 
-          <p className="mt-6 text-gray-400 leading-8">
-            Join thousands of professionals, innovators, manufacturers,
-            consultants and decision-makers for India's premier Electrical &
-            Energy Technology Exhibition.
-          </p>
-        </motion.div>
+          {/* LEFT SIDE */}
+          <div className="flex flex-col p-3 sm:p-5">
 
-        {/* Cards */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          className="mt-16 grid gap-7 md:grid-cols-2 xl:grid-cols-3"
-        >
-          {features.map((feature, index) => {
-            const Icon = feature.icon;
+            <div className="mb-6 flex items-center gap-3 px-2">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#F3C548]/20 bg-[#F3C548]/10 text-[#F3C548]">
+                <Layers3 size={20} />
+              </div>
 
-            return (
+              <div>
+                <p className="text-sm font-bold text-white">
+                  Why Attend ETES
+                </p>
+                <p className="text-xs text-slate-400">
+                  Discover the experience
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+              {features.map((feature, index) => {
+                const Icon = feature.icon;
+                const isActive = activeIndex === index;
+
+                return (
+                  <button
+                    key={feature.title}
+                    onClick={() => setActiveIndex(index)}
+                    className={`group relative flex items-center gap-3 overflow-hidden rounded-2xl px-3 py-3 text-left transition-all duration-300 sm:px-4 ${
+                      isActive
+                        ? "bg-white text-[#081321]"
+                        : "text-slate-400 hover:bg-white/[0.05] hover:text-white"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="activeIndicator"
+                        className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#F3C548]"
+                        transition={{ duration: 0.3, ease: smoothEase }}
+                      />
+                    )}
+
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                        isActive
+                          ? "bg-[#F3C548]/15 text-[#B98823]"
+                          : "bg-[#15263A] text-slate-400"
+                      }`}
+                    >
+                      <Icon size={20} />
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-bold">
+                        {feature.title}
+                      </p>
+                      <p className={`mt-0.5 text-[11px] ${
+                        isActive ? "text-slate-500" : "text-slate-500"
+                      }`}>
+                        {feature.subtitle}
+                      </p>
+                    </div>
+
+                    <ChevronRight
+                      size={17}
+                      className={isActive ? "text-[#B98823]" : "opacity-40"}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* RIGHT SIDE */}
+          <div className="relative flex min-h-[330px] flex-col overflow-hidden rounded-[22px] border border-white/[0.07] bg-[#10283D] p-6 sm:p-9 lg:min-h-[440px] lg:p-12">
+
+            <div className="pointer-events-none absolute -bottom-16 -right-12 opacity-[0.035]">
+              <ActiveIcon size={240} strokeWidth={1} />
+            </div>
+
+            <AnimatePresence mode="wait">
               <motion.div
-                key={index}
-                onClick={() => setActiveCard(index)}
-                variants={item}
-                whileHover={{
-                  y: -10,
-                  scale: 1.02,
-                  transition: { duration: 0.5, ease: smoothEase },
-                }}
-                className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8 transition-all duration-500 cursor-pointer"
+                key={activeIndex}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.35, ease: smoothEase }}
+                className="relative z-10 flex flex-1 flex-col"
               >
-                {/* Hover Glow - Subtle */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 bg-gradient-to-br from-[#D4AF37]/5 via-transparent to-[#D4AF37]/5" />
+                <p className="text-xs font-bold tracking-wider text-[#F3C548]">
+                  {String(activeIndex + 1).padStart(2, "0")}
+                  <span className="mx-2 text-slate-500">/ 06</span>
+                  <span className="ml-2 inline-block h-px w-12 bg-white/20 align-middle" />
+                </p>
 
-                {/* Gold Line */}
-                <div className="absolute left-0 top-0 h-1 w-0 bg-[#D4AF37] transition-all duration-500 group-hover:w-full" />
-
-                <div className="relative z-10">
-                  {/* Icon */}
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] transition-all duration-500 group-hover:bg-[#D4AF37] group-hover:text-black group-hover:border-[#D4AF37]">
-                    <Icon size={30} />
+                <div className="mt-9 flex items-center gap-4">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#F3C548]/20 bg-[#F3C548]/10 text-[#F3C548]">
+                    <ActiveIcon size={25} />
                   </div>
 
-                  {/* Title - Stays White on hover */}
-                  <h3 className="mt-7 text-2xl font-semibold text-white transition-all duration-500">
-                    {feature.title}
+                  <h3 className="text-2xl font-bold text-white sm:text-3xl">
+                    {activeFeature.title}
                   </h3>
+                </div>
 
-                  {/* Description - Stays Gray on hover */}
-                  <p className="mt-4 leading-7 text-gray-400 transition-all duration-500">
-                    {feature.desc}
+                <p className="mt-7 max-w-2xl text-lg font-medium leading-relaxed text-slate-200 sm:text-xl lg:text-2xl">
+                  {activeFeature.desc}
+                </p>
+
+                <div className="mt-6 flex items-center gap-3">
+                  <span className="h-[2px] w-8 bg-[#F3C548]" />
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#F3C548]">
+                    {activeFeature.highlight}
+                  </p>
+                </div>
+
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-5 border-t border-white/10 pt-6">
+                  <p className="text-xs text-slate-400">
+                    Be part of the next energy movement.
                   </p>
 
-                  {/* Decorative Line */}
-                  <div className="mt-8 h-[2px] w-12 bg-[#D4AF37] transition-all duration-500 group-hover:w-24" />
+                  <button
+                    onClick={() => navigate("/register")}
+                    className="group flex items-center gap-3 rounded-full bg-[#F3C548] py-2 pl-5 pr-2 text-xs font-bold text-[#081321] transition-all hover:-translate-y-1 hover:bg-[#FFE08A]"
+                  >
+                    Become a Visitor
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#081321] text-[#F3C548]">
+                      <ArrowUpRight size={17} />
+                    </span>
+                  </button>
                 </div>
               </motion.div>
-            );
-          })}
-        </motion.div>
-
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 45 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: smoothEase, delay: 0.1 }}
-          viewport={{ once: true, margin: "-80px" }}
-          className="mt-16 flex justify-center"
-        >
-      <button
-  onClick={() => navigate("/register")}
-  className="group relative overflow-hidden rounded-xl bg-gradient-to-r
-  from-[#C9A227]
-  via-[#F8E7A1]
-  to-[#C9A227]
-  px-10
-  py-4
-  font-bold
-  tracking-wider
-  text-black
-  shadow-[0_20px_50px_rgba(212,175,55,.25)]
-  transition-all
-  duration-500
-  hover:-translate-y-1
-  hover:scale-105
-  hover:shadow-[0_25px_70px_rgba(212,175,55,.45)]"
->
-  {/* Shine */}
-  <span className="absolute inset-0 overflow-hidden rounded-xl">
-    <span className="absolute -left-24 top-0 h-full w-16 rotate-12 bg-white/60 blur-md transition-all duration-1000 group-hover:left-[120%]" />
-  </span>
-
-  <span className="relative flex items-center gap-3">
-    Become A Visitor
-  </span>
-</button>
-        </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Star } from "lucide-react";
+import { Star, Quote } from "lucide-react";
 
 const testimonials = [
   {
@@ -25,79 +25,101 @@ const testimonials = [
   },
 ];
 
+const smoothEase = [0.16, 1, 0.3, 1];
+
 export default function Testimonials() {
   return (
-    <section className="bg-white py-24">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="relative overflow-hidden bg-white px-5 py-20 sm:px-8 lg:py-24">
 
+      {/* Background */}
+      <div className="pointer-events-none absolute -left-40 top-0 h-80 w-80 rounded-full bg-[#16709A]/[0.06] blur-[120px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-[#F3C548]/[0.08] blur-[120px]" />
+
+      <div className="relative mx-auto max-w-7xl">
+
+        {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: .8 }}
-          className="text-center"
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: smoothEase }}
+          className="mx-auto max-w-3xl text-center"
         >
-          <span className="inline-block border border-[#F3C548]/30 bg-[#F3C548]/10 text-[#B8860B] px-5 py-2 rounded-full text-sm font-semibold tracking-widest">
-            TESTIMONIALS
+          <span className="inline-flex rounded-full border border-[#D6A92D]/30 bg-[#F3C548]/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[2.5px] text-[#B98823] sm:text-xs">
+            Testimonials
           </span>
 
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-6">
+          <p className="mt-6 text-3xl font-bold tracking-tight text-[#081321] sm:text-4xl lg:text-5xl">
             What Industry Leaders Say
-          </h2>
+          </p>
 
-          <p className="text-gray-500 mt-4 max-w-2xl mx-auto">
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
             Hear from exhibitors, delegates and partners who experienced ETES.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8 mt-16">
+        {/* Testimonials */}
+        <div className="mt-14 grid gap-5 md:grid-cols-3">
 
           {testimonials.map((item, index) => (
-
             <motion.div
-              key={index}
-              initial={{ opacity:0, y:40 }}
-              whileInView={{ opacity:1, y:0 }}
-              transition={{ duration:.5, delay:index*.2 }}
-              whileHover={{ y:-10 }}
-              className="bg-gray-50 border border-gray-200 rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300"
+              key={item.name}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{
+                duration: 0.7,
+                delay: index * 0.12,
+                ease: smoothEase,
+              }}
+              whileHover={{ y: -6 }}
+              className="group relative flex flex-col overflow-hidden rounded-[26px] border border-[#D6AD55]/30 bg-[#23445B] p-7 transition-all duration-300 hover:border-[#E8B84B]/60 hover:bg-[#294B62] hover:shadow-[0_18px_45px_rgba(8,19,33,0.16)] sm:p-8"
             >
 
-              <div className="flex gap-1 mb-5">
-                {[1,2,3,4,5].map((star)=>(
+
+              {/* Stars */}
+              <div className="relative flex gap-1">
+                {[1, 2, 3, 4, 5].map((star) => (
                   <Star
                     key={star}
-                    size={18}
-                    className="fill-[#F3C548] text-[#F3C548]"
+                    size={16}
+                    className="fill-[#E8B84B] text-[#E8B84B]"
                   />
                 ))}
               </div>
 
-              <p className="text-gray-700 leading-8 italic">
+              {/* Review */}
+              <p className="relative mt-7 flex-1 text-[15px] leading-8 text-white/80">
                 "{item.review}"
               </p>
 
-              <div className="flex items-center gap-4 mt-8">
+              {/* Divider */}
+              <div className="my-7 h-px bg-white/10" />
 
+              {/* Person */}
+              <div className="flex items-center gap-4">
                 <img
                   src={item.image}
                   alt={item.name}
-                  className="w-16 h-16 rounded-full border-2 border-[#F3C548] object-cover"
+                  loading="lazy"
+                  className="h-14 w-14 rounded-full border-2 border-[#E8B84B]/60 object-cover"
                 />
 
-                <div>
-                  <h4 className="text-gray-900 font-bold text-lg">
+                <div className="min-w-0">
+                  <p className="text-base font-bold text-white">
                     {item.name}
-                  </h4>
+                  </p>
 
-                  <p className="text-[#B8860B] text-sm font-medium">
+                  <p className="mt-1 text-xs font-medium text-[#E8B84B]">
                     {item.company}
                   </p>
                 </div>
-
               </div>
 
-            </motion.div>
+              {/* Bottom Accent */}
+              <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#E8B84B] transition-all duration-500 group-hover:w-full" />
 
+            </motion.div>
           ))}
 
         </div>

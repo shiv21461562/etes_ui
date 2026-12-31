@@ -103,7 +103,7 @@ const FacebookIcon = ({ size = 18, className = "" }) => (
 
 export default function Footer() {
   return (
-    <footer className="bg-[#050914] text-white font-['Jost',sans-serif] border-t border-[#e8b84b]/20">
+    <footer className="bg-[#1C364B] text-white font-['Jost',sans-serif] border-t border-[#e8b84b]/20">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Jost:wght@300;400;500;600&display=swap');
       `}</style>

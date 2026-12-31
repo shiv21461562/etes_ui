@@ -1,4 +1,4 @@
-@import "tailwindcss";
+/* @import "tailwindcss";
 
 html{
   scroll-behavior:smooth;
@@ -10,4 +10,33 @@ body{
 }
 
 
+ */
 
+
+
+@import "tailwindcss";
+
+:root {
+  --primary: #1C364B;
+  --primary-light: #27445B;
+  --primary-dark: #142B3D;
+  --secondary: #3A5367;
+  --text-primary: #FFFFFF;
+  --text-secondary: #D5DEE5;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #1C364B;
+}
+
+body {
+  margin: 0;
+  background: #1C364B;
+  color: #FFFFFF;
+}
+
+#root {
+  min-height: 100vh;
+  background: #1C364B;
+}

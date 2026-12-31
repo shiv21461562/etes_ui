@@ -1,15 +1,8 @@
-import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Award,
-  Mic,
-  Network,
-  Sparkles,
-  Users,
-  Zap,
-} from "lucide-react";
+"use client";
 
-// Assuming these imports are correct for your project setup
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+
 import service1 from "../../assets/services/services1.jpg";
 import service2 from "../../assets/services/services2.jpg";
 import service3 from "../../assets/services/services3.jpg";
@@ -18,139 +11,124 @@ import service5 from "../../assets/services/services5.jpg";
 import service6 from "../../assets/services/services6.jpg";
 
 const services = [
-  {
-    image: service1,
-    title: "Meet Industry Leaders",
-    icon: Users,
-    description:
-      "Connect with renowned experts, innovators, and decision-makers driving the future of the electrical and energy industry.",
-  },
-  {
-    image: service2,
-    title: "Showcase Innovations",
-    icon: Sparkles,
-    description:
-      "Present your latest technologies, products, and innovative solutions to a focused audience of industry professionals.",
-  },
-  {
-    image: service3,
-    title: "Panel Discussion & Networking",
-    icon: Network,
-    description:
-      "Participate in engaging panel discussions and networking sessions to exchange ideas and build powerful partnerships.",
-  },
-  {
-    image: service4,
-    title: "Stall Booking",
-    icon: Zap,
-    description:
-      "Showcase your brand with premium exhibition stalls. Generate quality business leads and grow your business.",
-  },
-  {
-    image: service5,
-    title: "Speaker Slot",
-    icon: Mic,
-    description:
-      "Grab a 15–20 minute speaker slot to share your expertise, inspire professionals, and build your brand.",
-  },
-  {
-    image: service6,
-    title: "Award Ceremony",
-    icon: Award,
-    description:
-      "Celebrate excellence by recognizing outstanding achievements, innovation, and leadership in the electrical sector.",
-  },
+  { title: "Meet Industry Leaders", image: service1, description: "Connect with renowned experts, innovators, and decision-makers driving the future of the electrical and energy industry." },
+  { title: "Showcase Innovations", image: service2, description: "Present your latest technologies, products, and innovative solutions to a focused audience of industry professionals." },
+  { title: "Panel Discussion & Networking", image: service3, description: "Participate in engaging panel discussions and networking sessions to exchange ideas and build powerful partnerships." },
+  { title: "Stall Booking", image: service4, description: "Showcase your brand with premium exhibition stalls. Generate quality business leads and grow your business." },
+  { title: "Speaker Slot", image: service5, description: "Grab a 15–20 minute speaker slot to share your expertise, inspire professionals, and build your brand." },
+  { title: "Award Ceremony", image: service6, description: "Celebrate excellence by recognizing outstanding achievements, innovation, and leadership in the electrical sector." },
 ];
 
+const arrowClass =
+  "flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 text-[#10243A] transition hover:border-[#10243A] hover:bg-[#10243A] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58A32]";
+
 export default function Services() {
+  const [index, setIndex] = useState(0);
+  const [animate, setAnimate] = useState(true);
+  const [paused, setPaused] = useState(false);
+  const touchX = useRef(null);
+  const total = services.length;
+
+  const next = () => {
+    setAnimate(true);
+    setIndex((i) => (i >= total ? i : i + 1));
+  };
+
+  const prev = () => {
+    if (index > 0) {
+      setAnimate(true);
+      setIndex(index - 1);
+      return;
+    }
+    // jump to the copy without animation, then slide back one
+    setAnimate(false);
+    setIndex(total);
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        setAnimate(true);
+        setIndex(total - 1);
+      })
+    );
+  };
+
+  // auto slide: one card every 2.5 seconds
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(next, 2500);
+    return () => clearInterval(timer);
+  }, [paused]);
+
+  // after the last card, silently return to the start
+  useEffect(() => {
+    if (index < total) return;
+    const timer = setTimeout(() => {
+      setAnimate(false);
+      setIndex(0);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, [index, total]);
+
   return (
-    <section className="py-28 px-5 bg-gradient-to-br from-white via-slate-50 to-white relative overflow-hidden">
-      {/* Decorative Background Elements */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-  
-
-        {/* Subtle Grid Pattern */}
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiMwMDAiIGZpbGwtb3BhY2l0eT0iMC4wMiI+PHBhdGggZD0iTTM2IDM0djItSDI0di0yaDEyek0zNiAyNHYySDI0di0yaDEyeiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
-      </div>
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Heading Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, type: "spring", bounce: 0.3 }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
-        >
-      
-
-          <h2 className="text-5xl md:text-6xl font-bold leading-tight">
-            <span className="text-black">Conference  </span>
-            <span className="text-transparent bg-clip-text font-extrabold bg-gradient-to-b from-[#FFF1A6] via-[#E7C65C] to-[#B67A12]">
-              Highlights
-            </span>
+    <section className="bg-white py-20 lg:py-24">
+      <div className="mx-auto max-w-[1264px] px-6 sm:px-10 lg:px-16">
+        {/* HEADER */}
+        <div className="mx-auto max-w-[640px] text-center">
+          <p className="mb-3 text-sm font-semibold text-[#A47C2B]">Experience ETES 2026</p>
+          <h2 className="text-4xl font-bold tracking-tight text-[#10243A] sm:text-5xl">
+            Conference Highlights
           </h2>
-
-          <p className="mt-6 text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Explore our comprehensive services for the ETES event, designed to
-            enhance your experience and engagement.
+          <p className="mt-4 text-base leading-7 text-slate-500">
+            A comprehensive platform to connect, showcase, learn, and celebrate
+            excellence in the electrical and energy industry.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Cards Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-          {services.map((item, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 80 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.08,
-                type: "spring",
-                stiffness: 120,
-                damping: 20,
-              }}
-              viewport={{ once: true }}
-              whileHover={{
-                y: -12,
-                scale: 1.02,
-                transition: { duration: 0.2 },
-              }}
-              className="group relative bg-white rounded-3xl overflow-hidden shadow-lg shadow-slate-200/60 transition-all duration-500"
-            >
-              {/* Inner Card Border */}
-              <div className="relative bg-white rounded-3xl overflow-hidden">
-                {/* Image Container */}
-                <div className="relative overflow-hidden aspect-[4/3] bg-slate-100">
+        {/* SLIDER: only full cards are visible */}
+        <div
+          className="mt-10 touch-pan-y overflow-hidden py-3 [--n:1] sm:[--n:2] lg:[--n:3] xl:[--n:4]"
+          onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+          onPointerLeave={() => setPaused(false)}
+          onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+          onTouchEnd={(e) => {
+            const diff = touchX.current - e.changedTouches[0].clientX;
+            if (diff > 40) next();
+            if (diff < -40) prev();
+          }}
+        >
+          <div
+            className={`flex gap-5 ${animate ? "transition-transform duration-700 ease-in-out" : ""}`}
+            style={{ transform: `translateX(calc((100% + 20px) / var(--n) * ${-index}))` }}
+          >
+            {[...services, ...services].map(({ title, image, description }, i) => (
+              <article
+                key={i}
+                className="group flex shrink-0 basis-[calc((100%-(var(--n)-1)*20px)/var(--n))] flex-col rounded-2xl border border-[#B58A32]/40 bg-[#10243A] p-2 text-center shadow-[0_8px_20px_-10px_rgba(16,36,58,0.4)] transition duration-300 hover:-translate-y-1.5 hover:border-[#E2BD63]"
+              >
+                <div className="h-[160px] overflow-hidden rounded-xl">
                   <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
+                    src={image.src || image}
+                    alt={title}
+                    draggable="false"
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                   />
-
-                  {/* Icon Badge - Golden */}
-                  <div className="absolute bottom-4 left-4 p-3 rounded-2xl bg-white/90 backdrop-blur-sm shadow-lg border border-amber-200 group-hover:border-amber-400 transition-all duration-300">
-                    <item.icon className="w-6 h-6 text-amber-600" />
-                  </div>
                 </div>
-
-                {/* Content */}
-                <div className="relative p-6 pt-5 space-y-4">
-                  <h3 className="text-2xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors duration-300 flex items-center justify-between">
-                    {item.title}
-                    <ArrowUpRight className="w-5 h-5 opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-300 text-amber-500" />
-                  </h3>
-                  <p className="text-slate-600 leading-relaxed text-sm md:text-base">
-                    {item.description}
-                  </p>
-
-                  {/* Decorative Line - Golden */}
-                  <div className="w-12 h-1 rounded-full bg-gradient-to-r from-amber-400 to-amber-600 group-hover:w-24 transition-all duration-500" />
+                <div className="px-3 pb-3 pt-4">
+                  <h3 className="text-base font-bold leading-snug text-white">{title}</h3>
+                  <p className="mt-2 text-[13px] leading-6 text-slate-300">{description}</p>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </article>
+            ))}
+          </div>
+        </div>
+
+        {/* CONTROLS */}
+        <div className="mt-6 flex justify-center gap-3">
+          <button type="button" onClick={prev} aria-label="Previous highlight" className={arrowClass}>
+            <ArrowLeft size={18} />
+          </button>
+          <button type="button" onClick={next} aria-label="Next highlight" className={arrowClass}>
+            <ArrowRight size={18} />
+          </button>
         </div>
       </div>
     </section>

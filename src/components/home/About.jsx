@@ -114,7 +114,7 @@ export default function About() {
             </motion.div>
 
             {/* Heading */}
-            <motion.h2
+            <motion.p
               variants={fadeInUp}
               className="mt-6 md:mt-8 text-3xl md:text-4xl lg:text-5xl font-bold leading-tight text-gray-900"
             >
@@ -123,7 +123,7 @@ export default function About() {
               <span className="text-[#F3C548]">Electrical & Energy</span>
               <br />
               Technology Event
-            </motion.h2>
+            </motion.p>
 
             {/* Line */}
             <motion.div
@@ -276,7 +276,7 @@ export default function About() {
               animate={floatAnimation}
               className="absolute -right-2 md:-right-4 lg:-right-8 bottom-8 md:bottom-12 lg:bottom-16 z-20 bg-white/95 backdrop-blur-xl border-2 border-[#F3C548]/30 rounded-2xl px-4 md:px-6 py-3 md:py-5 shadow-2xl"
             >
-              <motion.h3
+              <motion.p
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}
                 viewport={{ once: true }}
@@ -284,7 +284,7 @@ export default function About() {
                 className="text-2xl md:text-3xl font-bold text-[#F3C548]"
               >
                 200+
-              </motion.h3>
+              </motion.p>
               <p className="text-gray-700 font-medium text-xs md:text-sm mt-1">
                 Global Exhibitors
               </p>

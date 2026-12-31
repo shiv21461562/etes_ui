@@ -1,191 +1,90 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { CircleHelp, Plus } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Plus } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const faqs = [
-  {
-    question: "Who can attend ETES 2026?",
-    answer:
-      "ETES 2026 welcomes manufacturers, EPC companies, consultants, engineers, distributors, investors, government officials, startups, students, exhibitors and industry professionals.",
-  },
-  {
-    question: "How do I register for ETES 2026?",
-    answer:
-      "Click on the Register Now button, select your registration category (Visitor, Delegate or Speaker), complete the form and submit your registration.",
-  },
-  {
-    question: "How can I book an exhibition stall?",
-    answer:
-      "Visit the Exhibitor section or contact our sales team to reserve your preferred stall before all spaces are booked.",
-  },
-  {
-    question: "Will I receive an Event Pass?",
-    answer:
-      "Yes. After successful registration and payment (if applicable), your digital Event Pass will be generated automatically.",
-  },
-  {
-    question: "Is parking available at the venue?",
-    answer:
-      "Yes. Dedicated parking will be available for exhibitors, delegates and visitors.",
-  },
-  {
-    question: "Can I become a sponsor?",
-    answer:
-      "Absolutely. ETES offers multiple sponsorship opportunities including Title Sponsor, Gold Sponsor, Silver Sponsor, Media Partner and more.",
-  },
+  { question: "Who can attend ETES 2027?", answer: "ETES 2027 welcomes manufacturers, EPC companies, consultants, engineers, distributors, investors, government officials, startups, students, exhibitors and industry professionals." },
+  { question: "How do I register for ETES 2027?", answer: "Click on the Register Now button, select your registration category (Visitor, Delegate or Speaker), complete the form and submit your registration." },
+  { question: "How can I book an exhibition stall?", answer: "Visit the Exhibitor section or contact our sales team to reserve your preferred stall before all spaces are booked." },
+  { question: "Will I receive an Event Pass?", answer: "Yes. After successful registration and payment (if applicable), your digital Event Pass will be generated automatically." },
+  { question: "Is parking available at the venue?", answer: "Yes. Dedicated parking will be available for exhibitors, delegates and visitors." },
+  { question: "Can I become a sponsor?", answer: "Absolutely. ETES offers multiple sponsorship opportunities including Title Sponsor, Gold Sponsor, Silver Sponsor, Media Partner and more." },
 ];
 
 export default function FAQ() {
-  const [open, setOpen] = useState(null);
+  const [open, setOpen] = useState(0);
 
   return (
-    <section className="py-24 bg-white dark:bg-gray-900 transition-colors duration-300">
-      <div className="max-w-5xl mx-auto px-6">
-
+    <section className="bg-[#1C364B] px-5 py-20 sm:px-8 lg:py-24">
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         {/* Heading */}
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: .6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-
-          <span className="inline-block px-5 py-2 rounded-full bg-[#F3C548]/10 border border-[#F3C548]/30 text-[#B8860B] dark:text-[#F3C548] font-semibold text-sm uppercase tracking-widest">
-            FAQ
-          </span>
-
-          <h2 className="text-5xl font-bold text-gray-900 dark:text-white mt-6">
+        <div className="text-center lg:sticky lg:top-28 lg:self-start lg:text-left">
+          <p className="text-sm font-semibold text-[#E8B84B]">FAQ</p>
+          <p className="mt-3 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
             Frequently Asked Questions
-          </h2>
-
-          <p className="text-gray-500 dark:text-gray-400 mt-5 text-lg max-w-2xl mx-auto">
-            Find answers to the most common questions about ETES 2026.
           </p>
-
-        </motion.div>
-
-        <div className="space-y-5">
-
-          {faqs.map((item, index) => {
-
-            const active = open === index;
-
-            return (
-
-              <motion.div
-                key={index}
-                layout
-                whileHover={{
-                  y: -4,
-                }}
-                transition={{
-                  duration: .25,
-                }}
-                className={`rounded-2xl border overflow-hidden transition-all duration-300
-                ${
-                  active
-                    ? "border-[#F3C548] shadow-xl dark:shadow-[#F3C548]/20"
-                    : "border-gray-200 dark:border-gray-700 hover:border-[#F3C548] hover:bg-[#FFFBEA] dark:hover:bg-[#1a1a1a] hover:shadow-lg dark:hover:shadow-[#F3C548]/10"
-                }`}
-              >
-
-                <button
-                  onClick={() =>
-                    setOpen(active ? null : index)
-                  }
-                  className="w-full flex items-center justify-between px-7 py-6"
-                >
-
-                  <div className="flex items-center gap-4">
-
-                    <div
-                      className={`w-11 h-11 rounded-full flex items-center justify-center transition-all duration-300
-                      ${
-                        active
-                          ? "bg-[#F3C548] text-black"
-                          : "bg-gray-100 dark:bg-gray-800 text-[#B8860B] dark:text-[#F3C548]"
-                      }`}
-                    >
-
-                      <CircleHelp size={22} />
-
-                    </div>
-
-                    <h3
-                      className={`text-lg font-semibold transition-colors duration-300 text-left
-                      ${
-                        active
-                          ? "text-[#B8860B] dark:text-[#F3C548]"
-                          : "text-gray-900 dark:text-gray-100"
-                      }`}
-                    >
-                      {item.question}
-                    </h3>
-
-                  </div>
-
-                  <motion.div
-                    animate={{
-                      rotate: active ? 45 : 0,
-                    }}
-                    transition={{
-                      duration: .3,
-                    }}
-                    className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0
-                    ${
-                      active
-                        ? "bg-[#F3C548] text-black"
-                        : "bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300"
-                    }`}
-                  >
-
-                    <Plus size={22} />
-
-                  </motion.div>
-
-                </button>
-
-                <AnimatePresence>
-
-                  {active && (
-
-                    <motion.div
-                      initial={{
-                        opacity: 0,
-                        height: 0,
-                      }}
-                      animate={{
-                        opacity: 1,
-                        height: "auto",
-                      }}
-                      exit={{
-                        opacity: 0,
-                        height: 0,
-                      }}
-                      transition={{
-                        duration: .35,
-                      }}
-                    >
-
-                      <div className="px-7 pb-7 text-gray-600 dark:text-gray-300 leading-8">
-                        {item.answer}
-                      </div>
-
-                    </motion.div>
-
-                  )}
-
-                </AnimatePresence>
-
-              </motion.div>
-
-            );
-          })}
-
+          <div className="mx-auto mt-5 h-[3px] w-16 rounded-full bg-[#E8B84B] lg:mx-0" />
+          <p className="mt-5 text-base leading-7 text-slate-300">
+            Find answers to the most common questions about ETES 2027.
+          </p>
+          <Link
+            to="/contact"
+            className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#E8B84B] px-7 py-3.5 text-sm font-bold text-[#1C364B] transition-colors hover:bg-white"
+          >
+            Contact us <ArrowRight size={17} />
+          </Link>
         </div>
 
+        {/* Questions */}
+        <div className="space-y-3">
+          {faqs.map(({ question, answer }, i) => {
+            const active = open === i;
+
+            return (
+              <motion.div
+                key={question}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.06 }}
+              >
+                <div
+                  className={`rounded-2xl border transition-colors duration-300 ${
+                    active ? "border-[#E8B84B] bg-white" : "border-[#E8B84B]/50 hover:border-[#E8B84B]"
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpen(active ? null : i)}
+                    aria-expanded={active}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6"
+                  >
+                    <span className={`text-base font-semibold sm:text-lg ${active ? "text-[#1C364B]" : "text-white"}`}>
+                      {question}
+                    </span>
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                        active ? "rotate-45 bg-[#E8B84B] text-[#1C364B]" : "border border-[#E8B84B] text-[#E8B84B]"
+                      }`}
+                    >
+                      <Plus size={19} />
+                    </span>
+                  </button>
+
+                  {/* smooth open and close */}
+                  <div className={`grid transition-all duration-500 ${active ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}>
+                    <div className="overflow-hidden">
+                      <p className="px-5 pb-6 text-sm leading-7 text-slate-600 sm:px-6 sm:text-base sm:leading-8">
+                        {answer}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
