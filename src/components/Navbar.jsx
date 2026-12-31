@@ -69,7 +69,7 @@
 //                   <Link
 //                     key={item.name}
 //                     to={item.path}
-//                     className={`relative py-1 group text-[11px] xl:text-[12px] font-bold tracking-[2px] transition-colors duration-300 ${
+//                     className={`relative py-1 group text-[12px] xl:text-[13px] font-extrabold tracking-[1.5px] transition-colors duration-300 ${
 //                       isActive ? "text-yellow-500" : "text-gray-800"
 //                     }`}
 //                     style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif" }}
@@ -223,14 +223,18 @@ const menus = [
   { name: "CONTACT", path: "/contact" },
 ];
 
+const font = { fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif" };
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const [overHero, setOverHero] = useState(location.pathname === "/");
+  const [scrolled, setScrolled] = useState(false);
 
-  // Jab tak navbar ke peeche hero hai, navbar transparent rahega
+  // Top par transparent, scroll par dark blue, hero ke baad white
   useEffect(() => {
     const check = () => {
+      setScrolled(window.scrollY > 10);
       const hero = document.getElementById("hero");
       setOverHero(!!hero && hero.getBoundingClientRect().bottom > 80);
     };
@@ -259,20 +263,22 @@ export default function Navbar() {
     };
   }, [open]);
 
+  const headerBg = !overHero
+    ? "bg-white shadow-lg border-b border-gray-200"
+    : scrolled
+    ? "bg-[#031429]/95 backdrop-blur-md shadow-lg"
+    : "bg-transparent";
+
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-          overHero ? "bg-transparent" : "bg-white shadow-lg border-b border-gray-200"
-        }`}
-      >
+      <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${headerBg}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2 group shrink-0">
               <img
                 src={logo}
-                alt="Logo"
+                alt="ETES 2027"
                 className="h-8 sm:h-10 md:h-12 object-contain transition-all duration-300 group-hover:scale-105"
               />
             </Link>
@@ -285,10 +291,10 @@ export default function Navbar() {
                   <Link
                     key={item.name}
                     to={item.path}
-                    className={`relative py-1 group text-[11px] xl:text-[12px] font-bold tracking-[2px] transition-colors duration-300 ${
+                    className={`relative py-1 group text-[12px] xl:text-[13px] font-extrabold tracking-[1.5px] transition-colors duration-300 ${
                       isActive ? "text-yellow-500" : overHero ? "text-white" : "text-gray-800"
                     }`}
-                    style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif" }}
+                    style={font}
                   >
                     {item.name}
                     <span
@@ -349,20 +355,8 @@ export default function Navbar() {
           </button>
 
           {/* Mobile Logo */}
-          <div className="flex items-center gap-3 mb-6 pb-6 border-b border-gray-200">
-            <img
-              src={logo}
-              alt="Logo"
-              className="h-8 w-8 object-contain rounded-full border-2 border-yellow-400/30"
-            />
-            <div>
-              <span className="text-gray-800 text-lg font-bold tracking-[2px]" style={{ fontFamily: "'Inter', sans-serif" }}>
-                ETES
-              </span>
-              <span className="text-yellow-500 text-[9px] font-semibold tracking-[2px] block -mt-0.5">
-                2026
-              </span>
-            </div>
+          <div className="mb-6 pb-6 border-b border-gray-200">
+            <img src={logo} alt="ETES 2027" className="h-10 object-contain" />
           </div>
 
           {/* Mobile Menu Items */}
@@ -379,7 +373,7 @@ export default function Navbar() {
                       ? "text-yellow-500 bg-yellow-50"
                       : "text-gray-600 hover:text-yellow-500 hover:bg-gray-50"
                   }`}
-                  style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif" }}
+                  style={font}
                 >
                   {item.name}
                 </Link>
@@ -392,15 +386,15 @@ export default function Navbar() {
             to="/register"
             onClick={() => setOpen(false)}
             className="w-full mt-6 py-3 text-center rounded-full bg-yellow-400 text-black font-bold text-[12px] tracking-[1px] transition-all duration-300 hover:bg-yellow-300 active:scale-95"
-            style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif" }}
+            style={font}
           >
             REGISTER
           </Link>
 
           {/* Footer */}
           <div className="mt-auto pt-6 pb-4 border-t border-gray-200">
-            <p className="text-gray-400 text-[10px] text-center tracking-[1px]" style={{ fontFamily: "'Inter', sans-serif" }}>
-              © 2026 ETES. All rights reserved.
+            <p className="text-gray-400 text-[10px] text-center tracking-[1px]" style={font}>
+              © 2027 ETES. All rights reserved.
             </p>
           </div>
         </div>
