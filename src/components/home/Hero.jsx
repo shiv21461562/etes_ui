@@ -561,9 +561,9 @@ export default function Home() {
             variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
             className="mx-auto max-w-xl text-center lg:mx-0 lg:text-left xl:max-w-2xl"
           >
-           <motion.span
+<motion.span
   variants={fadeUp}
-  className="inline-flex items-center gap-2 rounded-full border border-[#F3C548]/30 bg-[#F3C548]/10 px-3 py-2 text-[8px] font-bold uppercase tracking-[1px] text-[#F3C548] sm:gap-3 sm:px-5 sm:py-2.5 sm:text-xs sm:tracking-[1.5px]"
+  className="mt-8 sm:mt-0 inline-flex items-center gap-2 rounded-full border border-[#F3C548]/30 bg-[#F3C548]/10 px-3 py-2 text-[8px] font-bold uppercase tracking-[1px] text-[#F3C548] sm:gap-3 sm:px-5 sm:py-2.5 sm:text-xs sm:tracking-[1.5px]"
 >
   <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F3C548] sm:h-2 sm:w-2" />
   India’s Premier Energy &amp; Technology Event

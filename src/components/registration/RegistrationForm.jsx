@@ -153,13 +153,13 @@ export default function RegistrationForm() {
           <span className="h-px w-12 bg-[#D6AD55]" />
         </motion.div>
 
-        <motion.h2
+        <motion.p
           variants={fadeInUp}
-          className="mb-3 text-4xl font-extrabold text-gray-900"
+          className="mb-3 text-4xl font-bold text-gray-900"
         >
           Get Your{" "}
           <span className="text-[#C9962F]">Pass Now</span>
-        </motion.h2>
+        </motion.p>
 
         <motion.p
           variants={fadeInUp}
@@ -382,34 +382,37 @@ export default function RegistrationForm() {
                 />
               </div>
             </motion.div>
+{/* Submit Button */}
+<motion.button
+  whileTap={{ scale: 0.98 }}
+  type="submit"
+  disabled={loading}
+  className="group relative mt-6 flex w-full items-center justify-center overflow-hidden rounded-full bg-gradient-to-r from-[#FFE9A0] via-[#E8B84B] to-[#C9971C] py-4 text-sm font-bold tracking-[2px] text-[#1C364B] transition duration-300 hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
+>
+  {/* Shine effect */}
+  <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/4 -skew-x-12 bg-white/40 blur-md transition-all duration-700 group-hover:left-[120%] group-disabled:hidden" />
 
-            {/* Submit Button */}
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              type="submit"
-              disabled={loading}
-              className="mt-4 flex w-full items-center justify-center gap-3 rounded-xl border border-[#D6AD55] bg-[#E8B84B] py-4 text-sm font-bold tracking-widest text-[#1C364B] transition-all duration-300 hover:bg-[#F3D488] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {loading ? (
-                "SUBMITTING..."
-              ) : submitted ? (
-                <>
-                  <CheckCircle2 size={18} />
-                  SUBMITTED!
-                </>
-              ) : form.regType === "Delegate" ? (
-                <>
-                  <IndianRupee size={18} />
-                  PAY ₹2999 & REGISTER
-                </>
-              ) : (
-                <>
-                  SUBMIT REGISTRATION
-                  <Send size={17} />
-                </>
-              )}
-            </motion.button>
+  <span className="relative flex items-center gap-3">
+    {loading ? (
+      "SUBMITTING..."
+    ) : submitted ? (
+      <>
+        <CheckCircle2 size={18} />
+        SUBMITTED!
+      </>
+    ) : form.regType === "Delegate" ? (
+      <>
+        <IndianRupee size={18} />
+        PAY ₹2999 & REGISTER
+      </>
+    ) : (
+      <>
+        SUBMIT REGISTRATION
+        <Send size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
+      </>
+    )}
+  </span>
+</motion.button>
 
             {/* Privacy Note */}
             <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs text-gray-400">

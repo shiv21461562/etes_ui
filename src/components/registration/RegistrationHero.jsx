@@ -93,35 +93,23 @@ export default function RegistrationHero() {
         viewport={{ once: true }}
         className="relative z-10 mx-auto max-w-4xl text-center"
       >
-        {/* Announcement Badge */}
-        <motion.div
-          variants={fadeInUp}
-          className="mb-8 inline-flex items-center gap-2 rounded-full border border-[#D6AD55]/40 bg-[#E8B84B]/10 px-5 py-2.5"
-        >
-          <Sparkles size={15} className="text-[#E8B84B]" />
+    
 
-          <span className="text-xs font-bold uppercase tracking-[2px] text-[#F3D488]">
-            Get Ready for What's Next
-          </span>
-
-          <span className="h-2 w-2 animate-pulse rounded-full bg-[#E8B84B]" />
-        </motion.div>
-
-        {/* Main Heading */}
+{/* Main Heading */}
 <motion.p
   variants={fadeInUp}
-  className="mb-5 whitespace-nowrap text-3xl font-bold leading-tight sm:text-4xl md:text-5xl lg:text-6xl"
+  className="mt-8 md:mt-12 mb-5 whitespace-nowrap text-3xl font-bold leading-tight sm:text-4xl md:text-5xl lg:text-6xl"
 >
   <span className="text-white">Register for </span>
-  <span className="text-[#E8B84B]">ETES 2026</span>
+  <span className="text-[#E8B84B]">ETES 2027</span>
 </motion.p>
 
-        <motion.h2
+        <motion.p
           variants={fadeInUp}
           className="mb-6 text-xl font-semibold text-white/80 md:text-2xl"
         >
           India's Premier Energy &amp; Technology Event
-        </motion.h2>
+        </motion.p>
 
         <motion.p
           variants={fadeInUp}
@@ -203,21 +191,16 @@ export default function RegistrationHero() {
           </span>
         </motion.div>
 
-        {/* CTA */}
-        <motion.div
-          variants={fadeInUp}
-          className="flex flex-col items-center justify-center gap-5 sm:flex-row"
-        >
-          <motion.button
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            onClick={scrollToForm}
-            className="inline-flex items-center gap-3 rounded-xl border border-[#D6AD55] bg-[#E8B84B] px-8 py-4 text-sm font-bold tracking-wide text-[#1C364B] transition-all duration-300 hover:bg-[#F3D488]"
-          >
-            <User size={18} />
-            REGISTER NOW
-          </motion.button>
-        </motion.div>
+{/* CTA */}
+<motion.div variants={fadeInUp} className="mt-8 flex justify-center">
+  <motion.button
+    whileTap={{ scale: 0.97 }}
+    onClick={scrollToForm}
+    className="rounded-full border-2 border-[#E8B84B] bg-transparent px-10 py-3.5 text-sm font-bold tracking-[2px] text-[#E8B84B] transition-colors duration-300 hover:bg-[#E8B84B] hover:text-[#1C364B]"
+  >
+    REGISTER NOW
+  </motion.button>
+</motion.div>
 
         {/* Trust Note */}
         <motion.div

@@ -307,15 +307,15 @@ export default function Navbar() {
               })}
             </nav>
 
-            {/* Desktop Register Button */}
-            <div className="hidden lg:block">
-              <Link
-                to="/register"
-                className="px-8 py-[13px] rounded-full bg-gradient-to-r from-[#FFE9A0] via-[#D4AF37] to-[#B8860B] text-black font-bold tracking-[2px] uppercase transition-all duration-300 hover:scale-105 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(212,175,55,.55)]"
-              >
-                REGISTER
-              </Link>
-            </div>
+      {/* Desktop Register Button */}
+<div className="hidden lg:block">
+  <Link
+    to="/register"
+    className="inline-block px-8 py-[13px] rounded-full bg-gradient-to-r from-[#FFE9A0] via-[#D4AF37] to-[#B8860B] text-black font-bold tracking-[2px] uppercase transition duration-300 hover:brightness-110"
+  >
+    REGISTER
+  </Link>
+</div>
 
             {/* Mobile Menu Button */}
             <button
